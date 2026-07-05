@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Roblox</title>
+  <title>Robux - Roblox</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700;900&display=swap');
 
@@ -21,28 +21,24 @@
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      user-select: none;
     }
 
-    .phone-frame {
+    .phone {
       width: 100%;
       max-width: 430px;
       height: 100vh;
       max-height: 932px;
-      background: #ffffff;
+      background: #fff;
       overflow-y: auto;
-      overflow-x: hidden;
       position: relative;
     }
 
-    .phone-frame::-webkit-scrollbar {
-      width: 0;
-    }
+    .phone::-webkit-scrollbar { width: 0; }
 
-    /* Header estilo Roblox */
-    .roblox-header {
-      background: #ffffff;
-      padding: 12px 16px;
+    /* ========== HEADER EXACTO DE ROBLOX ========== */
+    .header {
+      background: #fff;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -52,197 +48,163 @@
       z-index: 10;
     }
 
-    .back-btn {
-      font-size: 1.5rem;
+    .back-arrow {
+      font-size: 1.4rem;
       color: #000;
       text-decoration: none;
-      padding: 4px;
+      font-weight: 300;
     }
 
     .header-logo {
-      height: 28px;
+      height: 26px;
     }
 
-    .header-title {
-      font-weight: 700;
-      font-size: 1.2rem;
-      color: #000;
-      flex: 1;
-    }
-
-    .robux-balance {
+    .header-balance {
+      margin-left: auto;
       background: #f2f2f2;
-      padding: 6px 14px;
       border-radius: 20px;
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
       font-weight: 700;
       font-size: 0.9rem;
       color: #000;
-      display: flex;
-      align-items: center;
-      gap: 4px;
     }
 
-    .robux-icon-small {
+    .robux-icon {
       width: 18px;
       height: 18px;
+      image-rendering: auto;
     }
 
-    /* Contenido principal */
-    .main-content {
-      padding: 0;
-      background: #f5f5f5;
-      min-height: 100%;
+    /* ========== CONTENIDO PRINCIPAL ========== */
+    .content {
+      padding: 0 16px;
     }
 
-    /* Banner de Robux */
-    .robux-hero {
-      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
-      padding: 20px;
+    /* ========== SECCIÓN "ROBUX" CON ÍCONO GRANDE ========== */
+    .robux-section {
       text-align: center;
-      color: white;
-      margin: 16px;
-      border-radius: 16px;
-      position: relative;
-      overflow: hidden;
+      padding: 28px 0 20px;
     }
 
-    .robux-hero::before {
-      content: '';
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(0,176,107,0.1) 0%, transparent 70%);
-      animation: rotate 10s linear infinite;
-    }
-
-    @keyframes rotate {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .robux-icon-large {
-      width: 80px;
-      height: 80px;
-      position: relative;
-      z-index: 1;
-      filter: drop-shadow(0 4px 12px rgba(0,176,107,0.5));
-      animation: float 3s ease-in-out infinite;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
+    .robux-circle {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 12px;
+      background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #2e7d32;
     }
 
     .robux-title {
       font-size: 2rem;
       font-weight: 900;
-      margin: 10px 0;
-      position: relative;
-      z-index: 1;
-      background: linear-gradient(45deg, #00ff88, #00b06b);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: #000;
     }
 
     .robux-subtitle {
       font-size: 0.9rem;
-      color: #aaa;
-      position: relative;
-      z-index: 1;
+      color: #666;
+      margin-top: 2px;
     }
 
-    /* Secciones */
-    .section {
-      padding: 0 16px;
-      margin-bottom: 20px;
-    }
-
-    .section-title {
-      font-size: 1.3rem;
+    /* ========== GRID DE PAQUETES (IGUAL QUE LA APP) ========== */
+    .packages-title {
+      font-size: 1.1rem;
       font-weight: 700;
       color: #000;
       margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
-    .section-title .emoji {
-      font-size: 1.5rem;
-    }
-
-    /* Paquetes de Robux - estilo tienda oficial */
-    .packages-grid {
+    .packages {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+      margin-bottom: 24px;
     }
 
-    .package-card {
-      background: #ffffff;
+    .package {
+      background: #fff;
+      border: 2px solid #e0e0e0;
       border-radius: 12px;
-      padding: 16px;
+      padding: 16px 12px;
       text-align: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
       cursor: pointer;
-      transition: all 0.2s;
       position: relative;
-      border: 2px solid transparent;
+      transition: 0.2s;
     }
 
-    .package-card:active {
-      transform: scale(0.96);
+    .package:active {
       border-color: #00b06b;
+      transform: scale(0.96);
     }
 
-    .package-badge {
+    .package-popular {
       position: absolute;
       top: -8px;
-      right: -8px;
-      background: #ff4444;
-      color: white;
-      font-size: 0.65rem;
-      padding: 2px 8px;
-      border-radius: 10px;
+      right: 8px;
+      background: #e53935;
+      color: #fff;
+      font-size: 0.6rem;
       font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
     .package-robux-icon {
-      width: 40px;
-      height: 40px;
-      margin-bottom: 8px;
+      font-size: 2rem;
+      margin-bottom: 6px;
     }
 
     .package-amount {
       font-size: 1.5rem;
       font-weight: 900;
       color: #000;
+      display: block;
+    }
+
+    .package-original-price {
+      font-size: 0.8rem;
+      color: #999;
+      text-decoration: line-through;
+      margin-top: 2px;
     }
 
     .package-price {
-      font-size: 0.85rem;
-      color: #666;
-      margin-top: 4px;
-      text-decoration: line-through;
-    }
-
-    .package-real-price {
       font-size: 1rem;
       font-weight: 700;
       color: #00b06b;
       margin-top: 2px;
     }
 
-    /* Formulario de envío */
-    .send-card {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 16px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    .package-save {
+      font-size: 0.7rem;
+      color: #e53935;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* ========== SECCIÓN "ENVIAR" ========== */
+    .send-section {
+      border-top: 1px solid #e5e5e5;
+      padding-top: 20px;
+      margin-bottom: 24px;
+    }
+
+    .send-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #000;
+      margin-bottom: 14px;
     }
 
     .send-form {
@@ -251,330 +213,218 @@
       gap: 12px;
     }
 
-    .input-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .input-label {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #333;
+    .form-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #555;
       text-transform: uppercase;
       letter-spacing: 0.5px;
     }
 
-    .input-field {
-      padding: 14px 16px;
+    .form-input {
+      width: 100%;
+      padding: 14px;
       border: 2px solid #e0e0e0;
       border-radius: 10px;
       font-size: 1rem;
-      background: #f9f9f9;
+      background: #fafafa;
       color: #000;
       outline: none;
-      transition: border 0.2s;
     }
 
-    .input-field:focus {
+    .form-input:focus {
       border-color: #00b06b;
       background: #fff;
     }
 
-    .select-field {
-      padding: 14px 16px;
+    .form-select {
+      width: 100%;
+      padding: 14px;
       border: 2px solid #e0e0e0;
       border-radius: 10px;
       font-size: 1rem;
-      background: #f9f9f9;
+      background: #fafafa;
       color: #000;
       outline: none;
       appearance: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
-      background-position: right 16px center;
+      background-position: right 14px center;
     }
 
-    .user-card {
+    .user-result {
       display: flex;
       align-items: center;
-      gap: 12px;
-      background: #f9f9f9;
-      padding: 12px;
+      gap: 10px;
+      background: #f5f5f5;
       border-radius: 10px;
+      padding: 10px 12px;
       border: 2px solid #e0e0e0;
-      animation: fadeIn 0.3s ease;
     }
 
-    .user-avatar {
-      width: 48px;
-      height: 48px;
+    .user-result img {
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      border: 3px solid #00b06b;
+      border: 2px solid #00b06b;
     }
 
-    .user-info {
-      flex: 1;
-    }
-
-    .user-name {
+    .user-result-name {
       font-weight: 700;
       color: #000;
     }
 
-    .user-verified {
-      font-size: 0.75rem;
+    .user-result-badge {
+      font-size: 0.7rem;
       color: #00b06b;
       font-weight: 600;
     }
 
     .send-btn {
-      background: linear-gradient(180deg, #00b06b 0%, #008f56 100%);
-      color: white;
+      background: #00b06b;
+      color: #fff;
       border: none;
-      padding: 16px;
       border-radius: 10px;
-      font-size: 1.1rem;
+      padding: 16px;
+      font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
       text-transform: uppercase;
       letter-spacing: 1px;
-      box-shadow: 0 4px 12px rgba(0,176,107,0.3);
-      transition: all 0.2s;
+      transition: 0.2s;
     }
 
     .send-btn:active {
+      background: #008f56;
       transform: scale(0.97);
-      box-shadow: 0 2px 8px rgba(0,176,107,0.2);
     }
 
     .send-btn:disabled {
-      opacity: 0.6;
-      transform: none;
+      opacity: 0.5;
     }
 
-    .status-box {
+    .status {
       text-align: center;
-      min-height: 40px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .progress-bar {
-      width: 100%;
-      height: 8px;
-      background: #e0e0e0;
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #00b06b, #00ff88);
-      border-radius: 4px;
-      width: 0%;
-      transition: width 0.3s;
-      box-shadow: 0 0 10px rgba(0,176,107,0.5);
-    }
-
-    .success-message {
-      color: #00b06b;
-      font-weight: 700;
-      font-size: 1.1rem;
-      animation: bounceIn 0.5s ease;
-    }
-
-    .error-message {
-      color: #ff4444;
+      min-height: 24px;
       font-weight: 600;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
+    .progress {
+      width: 100%;
+      height: 6px;
+      background: #e0e0e0;
+      border-radius: 3px;
+      overflow: hidden;
     }
 
-    @keyframes bounceIn {
-      0% { transform: scale(0); }
-      50% { transform: scale(1.1); }
-      100% { transform: scale(1); }
+    .progress-bar {
+      height: 100%;
+      background: #00b06b;
+      width: 0%;
+      transition: width 0.3s;
+    }
+
+    .success {
+      color: #00b06b;
+      font-size: 1.1rem;
+    }
+
+    .error {
+      color: #e53935;
     }
 
     .hidden {
       display: none !important;
     }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 30px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1a1a1a;
-      color: #00ff88;
-      padding: 14px 28px;
-      border-radius: 30px;
-      font-weight: 700;
-      z-index: 100;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
-      animation: slideUp 0.3s ease;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateX(-50%) translateY(20px); opacity: 0; }
-      to { transform: translateX(-50%) translateY(0); opacity: 1; }
-    }
-
-    /* Navbar inferior estilo Roblox */
-    .bottom-nav {
-      background: #ffffff;
-      padding: 10px 20px;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      border-top: 1px solid #e5e5e5;
-      position: sticky;
-      bottom: 0;
-    }
-
-    .nav-item {
-      text-align: center;
-      color: #999;
-      font-size: 0.7rem;
-      font-weight: 600;
-    }
-
-    .nav-item.active {
-      color: #00b06b;
-    }
-
-    .nav-icon {
-      font-size: 1.5rem;
-      display: block;
-    }
   </style>
 </head>
 <body>
-  <div class="phone-frame">
-    <!-- Header oficial Roblox -->
-    <div class="roblox-header">
-      <span class="back-btn">←</span>
-      <span class="header-title">Robux</span>
-      <div class="robux-balance">
-        <img src="https://www.roblox.com/favicon.ico" class="robux-icon-small" alt="R$">
+  <div class="phone">
+    
+    <!-- HEADER -->
+    <div class="header">
+      <span class="back-arrow">←</span>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Roblox_Logo_2022.svg/1920px-Roblox_Logo_2022.svg.png" class="header-logo" alt="Roblox">
+      <div class="header-balance">
+        <span>R$</span>
         <span id="balanceDisplay">0</span>
       </div>
     </div>
 
-    <div class="main-content">
-      <!-- Hero de Robux -->
-      <div class="robux-hero">
-        <img src="https://cdn-icons-png.flaticon.com/512/5414/5414245.png" class="robux-icon-large" alt="Robux" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%2300b06b%22/><text x=%2250%22 y=%2255%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2240%22 font-weight=%22bold%22>R$</text></svg>'">
+    <div class="content">
+      
+      <!-- ROBUX HERO -->
+      <div class="robux-section">
+        <div class="robux-circle">R$</div>
         <div class="robux-title">Robux</div>
         <div class="robux-subtitle">La moneda virtual de Roblox</div>
       </div>
 
-      <!-- Comprar Robux -->
-      <div class="section">
-        <div class="section-title">
-          <span class="emoji">🛒</span> Comprar Robux
+      <!-- PAQUETES DE COMPRA -->
+      <div class="packages-title">Comprar Robux</div>
+      <div class="packages">
+        <div class="package" data-amount="400">
+          <span class="package-robux-icon">💎</span>
+          <span class="package-amount">400</span>
+          <span class="package-original-price">$6.99</span>
+          <span class="package-price">$4.99 USD</span>
         </div>
-        <div class="packages-grid">
-          <div class="package-card" data-amount="400">
-            <img src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23FFD700%22/><text x=%2250%22 y=%2260%22 text-anchor=%22middle%22 fill=%22%23B8860B%22 font-size=%2240%22 font-weight=%22bold%22>R$</text></svg>" class="package-robux-icon" alt="400">
-            <div class="package-amount">400</div>
-            <div class="package-price">$6.99</div>
-            <div class="package-real-price">$4.99 USD</div>
-          </div>
-          <div class="package-card" data-amount="800">
-            <img src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23FFD700%22/><text x=%2250%22 y=%2260%22 text-anchor=%22middle%22 fill=%22%23B8860B%22 font-size=%2240%22 font-weight=%22bold%22>R$</text></svg>" class="package-robux-icon" alt="800">
-            <div class="package-amount">800</div>
-            <div class="package-price">$12.99</div>
-            <div class="package-real-price">$9.99 USD</div>
-          </div>
-          <div class="package-card" data-amount="1700">
-            <span class="package-badge">POPULAR</span>
-            <img src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23FFD700%22/><text x=%2250%22 y=%2260%22 text-anchor=%22middle%22 fill=%22%23B8860B%22 font-size=%2240%22 font-weight=%22bold%22>R$</text></svg>" class="package-robux-icon" alt="1700">
-            <div class="package-amount">1,700</div>
-            <div class="package-price">$24.99</div>
-            <div class="package-real-price">$19.99 USD</div>
-          </div>
-          <div class="package-card" data-amount="4500">
-            <img src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2245%22 fill=%22%23FFD700%22/><text x=%2250%22 y=%2260%22 text-anchor=%22middle%22 fill=%22%23B8860B%22 font-size=%2240%22 font-weight=%22bold%22>R$</text></svg>" class="package-robux-icon" alt="4500">
-            <div class="package-amount">4,500</div>
-            <div class="package-price">$59.99</div>
-            <div class="package-real-price">$49.99 USD</div>
-          </div>
+        <div class="package" data-amount="800">
+          <span class="package-robux-icon">💎</span>
+          <span class="package-amount">800</span>
+          <span class="package-original-price">$12.99</span>
+          <span class="package-price">$9.99 USD</span>
+        </div>
+        <div class="package" data-amount="1700">
+          <span class="package-popular">Popular</span>
+          <span class="package-robux-icon">👑</span>
+          <span class="package-amount">1,700</span>
+          <span class="package-original-price">$24.99</span>
+          <span class="package-price">$19.99 USD</span>
+        </div>
+        <div class="package" data-amount="4500">
+          <span class="package-robux-icon">🌟</span>
+          <span class="package-amount">4,500</span>
+          <span class="package-original-price">$59.99</span>
+          <span class="package-price">$49.99 USD</span>
         </div>
       </div>
 
-      <!-- Enviar Robux -->
-      <div class="section">
-        <div class="section-title">
-          <span class="emoji">📤</span> Enviar Robux
-        </div>
-        <div class="send-card">
-          <div class="send-form">
-            <div class="input-group">
-              <span class="input-label">Usuario destino</span>
-              <input type="text" class="input-field" id="usernameInput" placeholder="Buscar usuario..." autocomplete="off">
-            </div>
-
-            <div id="userPreview" class="user-card hidden">
-              <img id="userAvatar" class="user-avatar" src="" alt="Avatar">
-              <div class="user-info">
-                <div class="user-name" id="userDisplayName"></div>
-                <div class="user-verified">✓ Usuario de Roblox</div>
-              </div>
-            </div>
-
-            <div class="input-group">
-              <span class="input-label">Cantidad</span>
-              <select class="select-field" id="amountSelect">
-                <option value="10">💰 10 Robux</option>
-                <option value="100">💰 100 Robux</option>
-                <option value="500">💰 500 Robux</option>
-                <option value="1000">💰 1,000 Robux</option>
-                <option value="5000">💰 5,000 Robux</option>
-              </select>
-            </div>
-
-            <button class="send-btn" id="sendBtn">Enviar Robux</button>
-
-            <div class="status-box">
-              <div id="sendStatus"></div>
-              <div id="progressContainer" class="progress-bar hidden">
-                <div id="progressFill" class="progress-fill"></div>
-              </div>
+      <!-- ENVIAR ROBUX -->
+      <div class="send-section">
+        <div class="send-title">Enviar Robux a un amigo</div>
+        <div class="send-form">
+          
+          <span class="form-label">Nombre de usuario</span>
+          <input type="text" class="form-input" id="usernameInput" placeholder="Buscar usuario..." autocomplete="off">
+          
+          <div id="userPreview" class="user-result hidden">
+            <img id="userAvatar" src="" alt="Avatar">
+            <div>
+              <div class="user-result-name" id="userDisplayName"></div>
+              <div class="user-result-badge">✓ Usuario verificado</div>
             </div>
           </div>
+
+          <span class="form-label">Cantidad de Robux</span>
+          <select class="form-select" id="amountSelect">
+            <option value="10">10 Robux</option>
+            <option value="100">100 Robux</option>
+            <option value="500">500 Robux</option>
+            <option value="1000">1,000 Robux</option>
+            <option value="5000">5,000 Robux</option>
+          </select>
+
+          <button class="send-btn" id="sendBtn">Enviar</button>
+
+          <div class="status" id="sendStatus"></div>
+          <div id="progressContainer" class="progress hidden">
+            <div class="progress-bar" id="progressFill"></div>
+          </div>
+
         </div>
       </div>
-    </div>
 
-    <!-- Barra de navegación inferior estilo Roblox -->
-    <div class="bottom-nav">
-      <div class="nav-item active">
-        <span class="nav-icon">🏠</span>
-        Inicio
-      </div>
-      <div class="nav-item">
-        <span class="nav-icon">🔍</span>
-        Descubrir
-      </div>
-      <div class="nav-item">
-        <span class="nav-icon">💬</span>
-        Chat
-      </div>
-      <div class="nav-item">
-        <span class="nav-icon">👤</span>
-        Perfil
-      </div>
     </div>
   </div>
 
@@ -597,27 +447,20 @@
     }
     updateBalance();
 
-    function showToast(text) {
-      const toast = document.createElement('div');
-      toast.className = 'toast';
-      toast.innerHTML = `✅ ${text}`;
-      document.body.appendChild(toast);
-      setTimeout(() => toast.remove(), 2000);
-    }
-
-    document.querySelectorAll('.package-card').forEach(card => {
-      card.addEventListener('click', function() {
+    // Comprar paquetes
+    document.querySelectorAll('.package').forEach(pkg => {
+      pkg.addEventListener('click', function() {
         const amount = parseInt(this.dataset.amount);
         balance += amount;
         updateBalance();
-        showToast(`+${amount} Robux añadidos a tu cuenta`);
-        
+        // Efecto visual en el saldo
         balanceDisplay.style.transform = 'scale(1.4)';
-        balanceDisplay.style.transition = 'transform 0.2s';
+        balanceDisplay.style.transition = '0.2s';
         setTimeout(() => balanceDisplay.style.transform = 'scale(1)', 200);
       });
     });
 
+    // Buscar usuario real
     let currentUser = null;
     usernameInput.addEventListener('input', async () => {
       const q = usernameInput.value.trim();
@@ -628,33 +471,34 @@
         return;
       }
       try {
-        const r = await fetch(`https://users.roblox.com/v1/users/search?keyword=${encodeURIComponent(q)}&limit=1`);
-        const d = await r.json();
-        if (d.data?.length) {
-          currentUser = d.data[0];
-          const ar = await fetch(`https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${currentUser.id}&size=150x150&format=Png`);
-          const ad = await ar.json();
-          userAvatar.src = ad.data[0]?.imageUrl || '';
+        const res = await fetch(`https://users.roblox.com/v1/users/search?keyword=${encodeURIComponent(q)}&limit=1`);
+        const data = await res.json();
+        if (data.data?.length) {
+          currentUser = data.data[0];
+          const avRes = await fetch(`https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${currentUser.id}&size=150x150&format=Png`);
+          const avData = await avRes.json();
+          userAvatar.src = avData.data[0]?.imageUrl || '';
           userDisplayName.textContent = currentUser.displayName;
           userPreview.classList.remove('hidden');
           sendStatus.textContent = '';
         } else {
           userPreview.classList.add('hidden');
           currentUser = null;
-          sendStatus.innerHTML = '<span class="error-message">❌ Usuario no encontrado</span>';
+          sendStatus.innerHTML = '<span class="error">Usuario no encontrado</span>';
         }
       } catch(e) {
-        sendStatus.innerHTML = '<span class="error-message">❌ Error de conexión</span>';
+        sendStatus.innerHTML = '<span class="error">Error de conexión</span>';
       }
     });
 
+    // Enviar Robux
     sendBtn.addEventListener('click', () => {
       const amount = parseInt(amountSelect.value);
       const name = usernameInput.value.trim();
 
-      if (!name) return sendStatus.innerHTML = '<span class="error-message">❌ Ingresa un usuario</span>';
-      if (!currentUser) return sendStatus.innerHTML = '<span class="error-message">❌ Usuario no válido</span>';
-      if (balance < amount) return sendStatus.innerHTML = '<span class="error-message">❌ Robux insuficientes</span>';
+      if (!name) return sendStatus.innerHTML = '<span class="error">Ingresa un usuario</span>';
+      if (!currentUser) return sendStatus.innerHTML = '<span class="error">Usuario no válido</span>';
+      if (balance < amount) return sendStatus.innerHTML = '<span class="error">Robux insuficientes</span>';
 
       sendStatus.innerHTML = '';
       progressContainer.classList.remove('hidden');
@@ -662,31 +506,29 @@
       sendBtn.disabled = true;
 
       let p = 0;
-      const int = setInterval(() => {
-        p += Math.random() * 12 + 5;
+      const interval = setInterval(() => {
+        p += Math.random() * 15 + 5;
         if (p >= 100) {
           p = 100;
-          clearInterval(int);
+          clearInterval(interval);
           progressFill.style.width = '100%';
           balance -= amount;
           updateBalance();
           
           sendStatus.innerHTML = `
-            <div class="success-message">
-              ✅ ¡Envío exitoso!<br>
-              <span style="font-size:0.9rem; color:#666;">${amount} Robux enviados a</span><br>
-              <strong style="color:#000;">${currentUser.displayName}</strong>
+            <div class="success">
+              ✅ ¡Robux enviados!<br>
+              <span style="font-size:0.85rem; color:#666;">${amount} R$ → ${currentUser.displayName}</span>
             </div>
           `;
           
           setTimeout(() => {
             progressContainer.classList.add('hidden');
-            progressFill.style.width = '0%';
             sendBtn.disabled = false;
-          }, 1500);
+          }, 2000);
         }
         progressFill.style.width = p + '%';
-      }, 200);
+      }, 250);
     });
   </script>
 </body>
